@@ -5,7 +5,7 @@ description = "A library for Kerberos integration in OARepo."
 readme = "README.md"
 requires-python = ">=3.14,<3.15"
 dependencies = [
-    "oarepo>=14.2.1b11.dev1,<15",
+    "oarepo>=15.0.0b10.dev0,<16",
     "flask-gssapi",
 ]
 
@@ -17,15 +17,11 @@ dev = [
     "ruff",
 ]
 tests = [
-    "pytest>=7.1.2",
-    "pytest-invenio",
-    "pytest-oarepo",
+    "oarepo[tests]>=15.0.0b10.dev0,<16",
+    "pytest-oarepo>=8.0.0a1,<9.0.0",
+    "oarepo-model>=8.0.0a1,<9.0.0",
     "pytest-flask",
     "requests-kerberos",
-    "oarepo-model",
-]
-oarepo14 = [
-    "oarepo[rdm,tests]>=14.0.0,<15.0.0",
 ]
 
 [project.entry-points."invenio_base.apps"]

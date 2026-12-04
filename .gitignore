@@ -19,3 +19,8 @@ todo.md
 tests/flask.keytab
 .ruff.toml
 .mypy.ini
+
+# UV package management (added by oarepo-cli)
+uv.lock
+
+ty.toml
