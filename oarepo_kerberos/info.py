@@ -28,7 +28,11 @@ class KerberosInfoComponent(InfoComponent):
             keytab = krb5.kt_default(ctx)
             # Entries repeat once per enctype. Copy values out while the entry is alive:
             # pykrb5 frees the principal together with its entry (holding it segfaults).
-            principals = {entry.principal.name.decode(): entry.principal.realm.decode() for entry in keytab}  # ty: ignore[unresolved-attribute]
+            principals = {
+                entry.principal.name.decode(): entry.principal.realm.decode()
+                for entry in keytab
+                if entry.principal.name is not None
+            }
         except krb5.Krb5Error:
             log.warning("Could not read the default Kerberos keytab", exc_info=True)
             return
