@@ -3,6 +3,7 @@
 
 from __future__ import annotations
 
+import krb5
 import pytest
 import requests
 from oarepo_runtime.info.views import create_wellknown_blueprint
@@ -33,6 +34,27 @@ def test_info_endpoint_works_without_kerberos(
     monkeypatch,
 ):
     monkeypatch.setitem(app.config, "KERBEROS_ENABLED", value=False)
+
+    response = requests.get("http://localhost:5000/.well-known/repository/", timeout=60)
+
+    assert response.status_code == 200
+    assert "kerberos-realm" not in response.json()
+
+
+def test_info_endpoint_survives_unexpected_keytab_error(
+    app,
+    run_flask_in_background,
+    datasets_model,
+    info_blueprint,
+    monkeypatch,
+):
+    """The info endpoint is used for discovery by all clients, so a Kerberos failure must not 500 it."""
+
+    def broken_kt_default(ctx):
+        raise UnicodeDecodeError("utf-8", b"\xff", 0, 1, "invalid start byte")
+
+    monkeypatch.setattr(krb5, "kt_default", broken_kt_default)
+    monkeypatch.delitem(app.extensions["oarepo-kerberos"].__dict__, "realm", raising=False)
 
     response = requests.get("http://localhost:5000/.well-known/repository/", timeout=60)
 
