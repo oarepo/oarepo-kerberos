@@ -9,6 +9,8 @@ import logging
 import os
 from typing import TYPE_CHECKING
 
+from . import config
+
 if TYPE_CHECKING:
     from flask import Flask
 
@@ -36,6 +38,7 @@ class KerberosExt:
         self.gssapi: GSSAPI | None = None
         if app:
             self.init_app(app)
+            self.init_config(app)
 
     def init_app(self, app: Flask) -> None:
         """Initialize the Flask application with the extension.
@@ -47,9 +50,14 @@ class KerberosExt:
         kerberos_enabled = app.config.get("KERBEROS_ENABLED")
         if kerberos_enabled is None:
             kerberos_enabled = bool(os.environ.get("KRB5_KTNAME"))
+            app.config["KERBEROS_ENABLED"] = kerberos_enabled
 
         if kerberos_enabled:
             app.extensions["oarepo-gssapi"] = self.gssapi = GSSAPI(app)
         app.extensions["oarepo-kerberos"] = self
 
         app.cli.add_command(kerberos)
+
+    def init_config(self, app: Flask) -> None:
+        """Initialize the Flask application with the extension."""
+        app.config.setdefault("INFO_ENDPOINT_COMPONENTS", []).extend(config.INFO_ENDPOINT_COMPONENTS)
