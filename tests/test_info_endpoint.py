@@ -23,7 +23,7 @@ def test_realm(
     """Test a successful POST request with correct UserIdentity."""
     response = requests.get("http://localhost:5000/.well-known/repository/", timeout=60)
     assert response.status_code == 200
-    assert response.json()["kerberos-realm"] == "EXAMPLE.COM"
+    assert response.json()["kerberos_realm"] == "EXAMPLE.COM"
 
 
 def test_info_endpoint_works_without_kerberos(
@@ -38,7 +38,7 @@ def test_info_endpoint_works_without_kerberos(
     response = requests.get("http://localhost:5000/.well-known/repository/", timeout=60)
 
     assert response.status_code == 200
-    assert "kerberos-realm" not in response.json()
+    assert "kerberos_realm" not in response.json()
 
 
 def test_info_endpoint_survives_unexpected_keytab_error(
@@ -59,4 +59,4 @@ def test_info_endpoint_survives_unexpected_keytab_error(
     response = requests.get("http://localhost:5000/.well-known/repository/", timeout=60)
 
     assert response.status_code == 200
-    assert "kerberos-realm" not in response.json()
+    assert "kerberos_realm" not in response.json()
