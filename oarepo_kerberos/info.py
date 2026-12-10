@@ -22,4 +22,4 @@ class KerberosInfoComponent(InfoComponent):
         if not current_app.config.get("KERBEROS_ENABLED", False):
             return
         if realm := current_kerberos.realm:
-            data["kerberos-realm"] = realm
+            data["kerberos_realm"] = realm
