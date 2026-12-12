@@ -7,6 +7,7 @@ requires-python = ">=3.14,<3.15"
 dependencies = [
     "oarepo>=14.2.1b11.dev1,<15",
     "flask-gssapi",
+    "krb5>=0.10",
 ]
 
 [project.urls]
