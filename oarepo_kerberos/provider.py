@@ -8,7 +8,7 @@ from __future__ import annotations
 import base64
 import binascii
 import logging
-from typing import TYPE_CHECKING, cast
+from typing import TYPE_CHECKING
 
 from flask import current_app, g, request
 from flask_login import current_user
@@ -137,7 +137,7 @@ class KerberosProvider(AuthProvider):
             and "Authorization" not in request.headers
         ):
             challenge = NegotiateAuthentication()
-            response.status_code = cast("int", challenge.code)
+            response.status_code = challenge.code
             response.set_data(challenge.get_body())
             response.headers.update(challenge.get_headers())
             return response

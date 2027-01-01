@@ -18,9 +18,8 @@ dev = [
     "ruff",
 ]
 tests = [
-    "oarepo[tests]>=15.0.0b10.dev0,<16",
-    "pytest-oarepo>=8.0.0a1,<9.0.0",
-    "oarepo-model>=8.0.0a1,<9.0.0",
+    "pytest-oarepo>=8.0.1,<9.0.0",
+    "oarepo-model>=8.0.0,<9.0.0",
     "pytest-flask",
     "requests-kerberos",
 ]
